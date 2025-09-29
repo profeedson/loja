@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loja Exemplo — Seu Nome</title>
+  <meta name="description" content="Esqueleto de site de vendas para ser preenchido." />
+
+  <!-- FAVICON: substitua pelo seu favicon -->
+  <link rel="icon" href="#" />
+
+  <style>
+    /* ---------- Reset simples ---------- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:#222}
+    a{color:inherit;text-decoration:none}
+
+    /* ---------- Layout ---------- */
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#eee}
+    nav{display:flex;gap:16px;align-items:center}
+
+    /* ---------- Hero ---------- */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center;padding:32px 0}
+    .hero h1{font-size:clamp(22px,4vw,36px);margin-bottom:12px}
+    .hero p{color:#444;margin-bottom:16px}
+    .cta{display:inline-block;padding:12px 18px;border-radius:8px;background:#0077cc;color:#fff}
+
+    /* ---------- Produtos ---------- */
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin:28px 0}
+    .card{border:1px solid #e6e6e6;border-radius:10px;padding:12px;background:#fff;display:flex;flex-direction:column}
+    .card img{width:100%;height:150px;object-fit:cover;border-radius:6px;margin-bottom:8px}
+    .card h3{font-size:16px;margin-bottom:6px}
+    .price{font-weight:700;margin-bottom:8px}
+    .card button{margin-top:auto;padding:10px;border-radius:8px;border:0;background:#11a37f;color:#fff}
+
+    /* ---------- Carrinho (floating panel) ---------- */
+    .cart-btn{position:fixed;right:18px;bottom:18px;background:#ff7a59;color:#fff;padding:12px 14px;border-radius:50px;box-shadow:0 6px 18px rgba(0,0,0,0.12);cursor:pointer}
+    .cart-panel{position:fixed;right:18px;bottom:72px;width:340px;max-height:70vh;background:#fff;border-radius:10px;border:1px solid #e6e6e6;box-shadow:0 10px 30px rgba(0,0,0,0.08);overflow:auto;transform:translateY(10px);display:none}
+    .cart-panel.open{display:block}
+    .cart-panel header{padding:12px;border-bottom:1px solid #f0f0f0;font-weight:700}
+    .cart-list{padding:12px}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #f4f4f4}
+    .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+    .cart-item .meta{flex:1}
+    .cart-item .meta small{display:block;color:#666}
+    .cart-total{padding:12px;border-top:1px solid #f0f0f0;font-weight:700}
+    .btn-checkout{display:block;width:calc(100% - 24px);margin:12px auto;padding:10px;border-radius:8px;border:0;background:#0077cc;color:#fff}
+
+    /* ---------- Footer ---------- */
+    footer{padding:28px 0;color:#666;border-top:1px solid #f0f0f0;margin-top:36px}
+
+    /* ---------- Responsividade ---------- */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .cart-panel{right:12px;left:12px;width:auto}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="#" alt="Logo (substitua)" />
+        <div>
+          <strong>Nome da Loja</strong>
+          <div style="font-size:12px;color:#666">Slogan ou descrição curta</div>
+        </div>
+      </div>
+
+      <nav aria-label="Navegação principal">
+        <a href="#produtos">Produtos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+        <button onclick="toggleCart()" aria-label="Abrir carrinho">Carrinho (<span id="cart-count">0</span>)</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Título Chamativo — Destaque da sua loja</h1>
+          <p>Descrição curta que explica a proposta da loja. Substitua esse texto por algo que comunique valor para o seu cliente.</p>
+          <a class="cta" href="#produtos">Ver produtos</a>
+        </div>
+
+        <aside style="border:1px dashed #eaeaea;padding:16px;border-radius:10px">
+          <h4>Ofertas do dia</h4>
+          <p>Mostre aqui 1 ou 2 produtos em destaque manualmente.</p>
+          <!-- TODO: substituir por blocos dinâmicos -->
+        </aside>
+      </section>
+
+      <!-- PRODUTOS -->
+      <section id="produtos">
+        <h2>Produtos</h2>
+        <p style="color:#666;margin-top:8px">Substitua estes cartões pelos seus produtos reais (imagem, nome, preço, descrição curta).</p>
+
+        <div class="products" id="product-grid">
+          <!-- Exemplo de cartão de produto (duplicar conforme necessário) -->
+          <article class="card" data-id="SKU-001">
+            <img src="https://via.placeholder.com/400x300?text=Produto+1" alt="Nome do Produto 1" />
+            <h3>Produto 1</h3>
+            <div class="price">R$ 99,90</div>
+            <div class="desc" style="font-size:13px;color:#555;margin-bottom:8px">Descrição curta do produto.</div>
+            <button onclick="addToCart('SKU-001','Produto 1',99.9,'https://via.placeholder.com/400x300?text=Produto+1')">Adicionar ao carrinho</button>
+          </article>
+
+          <article class="card" data-id="SKU-002">
+            <img src="https://via.placeholder.com/400x300?text=Produto+2" alt="Nome do Produto 2" />
+            <h3>Produto 2</h3>
+            <div class="price">R$ 149,90</div>
+            <div class="desc" style="font-size:13px;color:#555;margin-bottom:8px">Descrição curta do produto.</div>
+            <button onclick="addToCart('SKU-002','Produto 2',149.9,'https://via.placeholder.com/400x300?text=Produto+2')">Adicionar ao carrinho</button>
+          </article>
+
+          <!-- TODO: copiar/colar o template acima para adicionar mais produtos -->
+        </div>
+      </section>
+
+      <!-- SOBRE -->
+      <section id="sobre" style="margin-top:28px">
+        <h2>Sobre a loja</h2>
+        <p>Texto sobre a loja, missão, garantia, métodos de pagamento aceitos e políticas importantes. Substitua por conteúdo real.</p>
+      </section>
+
+      <!-- CONTATO -->
+      <section id="contato" style="margin-top:28px">
+        <h2>Contato</h2>
+        <p>Formulário de contato (substituir por integração com back-end ou serviço de e‑mail).</p>
+
+        <form id="contact-form" onsubmit="event.preventDefault();alert('Enviar para o backend: implementar')">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <input type="text" name="nome" placeholder="Seu nome" required style="padding:10px;border-radius:6px;border:1px solid #ddd" />
+            <input type="email" name="email" placeholder="Seu e-mail" required style="padding:10px;border-radius:6px;border:1px solid #ddd" />
+          </div>
+          <textarea name="mensagem" placeholder="Mensagem" required style="width:100%;padding:10px;margin-top:8px;border-radius:6px;border:1px solid #ddd"></textarea>
+          <button type="submit" style="margin-top:8px;padding:10px 14px;border-radius:8px;border:0;background:#0077cc;color:#fff">Enviar</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <div>
+          <strong>Nome da Loja</strong>
+          <div style="font-size:13px;color:#666">Endereço | CNPJ | Telefone</div>
+        </div>
+        <div style="font-size:13px;color:#666">Links úteis • Política de privacidade • Trocas e devoluções</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- BOTÕES DE CARRINHO -->
+  <button class="cart-btn" onclick="toggleCart()">🛒 Carrinho (<span id="cart-count-2">0</span>)</button>
+  <aside class="cart-panel" id="cart-panel" aria-hidden="true">
+    <header>Seu Carrinho</header>
+    <div class="cart-list" id="cart-list">
+      <!-- Itens do carrinho serão inseridos aqui via JS -->
+    </div>
+    <div class="cart-total" id="cart-total">Total: R$ 0,00</div>
+    <button class="btn-checkout" onclick="checkout()">Finalizar compra</button>
+  </aside>
+
+  <script>
+    // ---------- Dados do carrinho em memória (simples, para esqueleto) ----------
+    const cart = {}
+
+    function formatMoney(v){
+      return v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'})
+    }
+
+    function addToCart(id, name, price, img){
+      if(!cart[id]) cart[id] = {id,name,price,qty:0,img}
+      cart[id].qty += 1
+      renderCart()
+      toast(`${name} adicionado ao carrinho`)
+    }
+
+    function removeFromCart(id){
+      if(!cart[id]) return
+      delete cart[id]
+      renderCart()
+    }
+
+    function changeQty(id, delta){
+      if(!cart[id]) return
+      cart[id].qty += delta
+      if(cart[id].qty <= 0) delete cart[id]
+      renderCart()
+    }
+
+    function renderCart(){
+      const list = document.getElementById('cart-list')
+      list.innerHTML = ''
+      let total = 0
+      let count = 0
+      Object.values(cart).forEach(item => {
+        total += item.price * item.qty
+        count += item.qty
+
+        const el = document.createElement('div')
+        el.className = 'cart-item'
+        el.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" />
+          <div class=\"meta\">
+            <strong>${item.name}</strong>
+            <small>${formatMoney(item.price)} x ${item.qty}</small>
+          </div>
+          <div style=\"display:flex;flex-direction:column;gap:6px;text-align:right\">
+            <button onclick=\"changeQty('${item.id}',1)\">+1</button>
+            <button onclick=\"changeQty('${item.id}',-1)\">-1</button>
+            <button onclick=\"removeFromCart('${item.id}')\">Remover</button>
+          </div>
+        `
+        list.appendChild(el)
+      })
+
+      document.getElementById('cart-total').textContent = 'Total: ' + formatMoney(total)
+      document.getElementById('cart-count').textContent = count
+      document.getElementById('cart-count-2').textContent = count
+    }
+
+    function toggleCart(){
+      const panel = document.getElementById('cart-panel')
+      const open = panel.classList.toggle('open')
+      panel.setAttribute('aria-hidden', !open)
+    }
+
+    function checkout(){
+      if(Object.keys(cart).length === 0){ alert('Seu carrinho está vazio.'); return }
+      // TODO: implementar integração com gateway de pagamento / backend
+      alert('Finalizar compra — implementar integração com backend/gateway.')
+    }
+
+    function toast(msg){
+      // toast simples
+      const t = document.createElement('div')
+      t.textContent = msg
+      Object.assign(t.style, {position:'fixed',left:'50%',bottom:'18px',transform:'translateX(-50%)',background:'#222',color:'#fff',padding:'10px 14px',borderRadius:'8px',zIndex:9999,opacity:0})
+      document.body.appendChild(t)
+      setTimeout(()=>t.style.opacity = 1,10)
+      setTimeout(()=>{t.style.opacity = 0; setTimeout(()=>t.remove(),400)},2200)
+    }
+
+    // Inicialização (ex.: trazer produtos via JSON/API no futuro)
+    (function init(){
+      // TODO: substituir placeholders por fetch('/api/produtos') e render dinâmico
+      renderCart()
+    })()
+  </script>
+</body>
+</html>
